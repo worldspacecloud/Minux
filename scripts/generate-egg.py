@@ -25,6 +25,7 @@ for name, env, default, rules in [
  ('Version', 'DISTRO_VERSION', 'ask', 'required|in:ask,3.22,3.23,22.04,24.04,12,13')
 ]:
  egg['variables'].append({'name':name, 'description':'Used only before the first installation. ask opens the first-start console installer.', 'env_variable':env,'default_value':default,'user_viewable':True,'user_editable':True,'rules':rules,'field_type':'text'})
+egg['variables'].append({'name':'Console mode','description':'panel: clean Bash input and plain package progress for the Pterodactyl console. terminal: normal Readline for a raw interactive terminal. Applies on every start.','env_variable':'CONSOLE_MODE','default_value':'panel','user_viewable':True,'user_editable':True,'rules':'required|in:panel,terminal','field_type':'text'})
 path = Path(args.output)
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(egg, indent=2, ensure_ascii=False)+'\n')

@@ -39,3 +39,22 @@ Panel integration test or a security audit.
 
 Build and ARM64 test logs are supplied locally in `dist/build.log` and
 `dist/smoke-arm64.log`. The image checksum is in `dist/minux.oci.tar.sha256`.
+
+## Panel console regression checks
+
+The original line-editor display issue was reproduced against a real Docker
+PTY. `tests/console.py` now drives 80-column PTYs under an arbitrary UID,
+read-only outer root, no-new-privileges and all capabilities dropped. Local
+ARM64 checks passed for Alpine 3.23, Ubuntu 24.04 and Debian 13:
+
+* An 8 KiB command and multiline heredoc retain their exact content.
+* Directory changes, exported variables and background jobs work in Bash.
+* The Panel log contains no cursor-redraw escapes or bare carriage returns.
+* Debian package installation produces plain progress output.
+* Bash history and user login files survive container recreation.
+* `CONSOLE_MODE=terminal` restores normal Readline for raw terminals.
+* Submitting `exit` stops the container cleanly.
+
+The workflow repeats these PTY checks on native AMD64 and ARM64 before
+publishing each image. These checks model Wings' PTY/log transport; a live
+Panel browser was not available for direct visual verification.

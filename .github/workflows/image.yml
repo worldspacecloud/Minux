@@ -31,6 +31,7 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
       - run: python3 tests/smoke.py --image minux:test --all
+      - run: python3 tests/console.py --image minux:test
   build:
     needs: smoke
     runs-on: ubuntu-latest

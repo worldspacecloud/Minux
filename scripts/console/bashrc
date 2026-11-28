@@ -1,0 +1,32 @@
+# Bash startup configuration for Pterodactyl's line-oriented log console.
+# Source normal login files so PATH, aliases and user settings still load.
+[[ ! -r /etc/profile ]] || source /etc/profile
+for minux_profile in /root/.bash_profile /root/.bash_login /root/.profile; do
+    if [[ -r "$minux_profile" ]]; then
+        source "$minux_profile"
+        break
+    fi
+done
+unset minux_profile
+
+# Wings submits whole command lines and streams newline-delimited output.
+# Readline redraws assume a raw terminal and corrupt that display on long lines.
+set +o emacs
+set +o vi
+export TERM=dumb
+export NO_COLOR=1
+export DEBIAN_FRONTEND=teletype
+export APT_CONFIG=/minux/console/apt.conf
+PS1='root@minux:\w# '
+PS2='> '
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend cmdhist
+PROMPT_COMMAND='history -a'
+
+if [[ -t 0 ]]; then
+    # Keep the PTY's ordinary input echo, but avoid its 4096-byte canonical
+    # input limit now that Readline is not putting the terminal in raw mode.
+    stty -icanon echo -echoctl -ixon -ixoff min 1 time 0
+fi

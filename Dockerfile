@@ -40,7 +40,8 @@ COPY --from=debian12 /seed.tar.gz /opt/minux/seeds/debian-12.tar.gz
 COPY --from=debian13 /seed.tar.gz /opt/minux/seeds/debian-13.tar.gz
 COPY --from=helper /resources /opt/minux/bin/resources
 COPY scripts/entrypoint.sh scripts/setup.sh /opt/minux/
-RUN chmod 755 /opt/minux/*.sh && cd /opt/minux/seeds && sha256sum *.tar.gz > SHA256SUMS
+COPY scripts/console /opt/minux/console
+RUN chmod 755 /opt/minux/*.sh /opt/minux/console && chmod 644 /opt/minux/console/* && cd /opt/minux/seeds && sha256sum *.tar.gz > SHA256SUMS
 ENV HOME=/home/container USER=container TERM=xterm-256color
 USER container
 WORKDIR /home/container

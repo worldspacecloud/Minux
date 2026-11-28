@@ -98,6 +98,25 @@ Never share one rootfs between running servers or between CPU architectures.
 Keep this image's entrypoint; it intentionally starts Bash without evaluating
 the Panel's `STARTUP` environment string.
 
+### Console behavior
+
+The default `CONSOLE_MODE=panel` uses real interactive Bash with Readline
+disabled. Wings submits complete lines and streams logs; it does not expose a
+raw terminal to the browser. Readline's cursor movements can overwrite long
+commands in that console. Panel mode uses a short prompt, preserves input echo,
+accepts long lines, saves Bash history and loads the normal login files. APT
+uses plain progress output, and debconf uses text prompts. Standard output is
+streamed through a plain pipe so dpkg and similar tools recognize it as log
+output; stdin and stderr keep the PTY for prompts and job control. Package confirmations
+stay interactive. Existing installations receive these settings on their next
+start; the rootfs and user configuration files are kept.
+
+For a raw Docker terminal, set `CONSOLE_MODE=terminal` to retain normal Readline.
+SSH sessions start the guest's usual shell and do not source the Panel-specific
+startup configuration. Full-screen programs, Tab completion and raw Ctrl-key
+handling still need a real terminal; the Panel's own command field controls its
+input editing and command recall.
+
 The standard Docker seccomp policy on supported modern Linux kernels normally
 permits unprivileged tracing of child processes. A node with a stricter policy
 may block PRoot. Do not solve that by enabling privileged mode: use a compatible

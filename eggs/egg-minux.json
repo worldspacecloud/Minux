@@ -47,6 +47,16 @@
       "user_editable": true,
       "rules": "required|in:ask,3.22,3.23,22.04,24.04,12,13",
       "field_type": "text"
+    },
+    {
+      "name": "Console mode",
+      "description": "panel: clean Bash input and plain package progress for the Pterodactyl console. terminal: normal Readline for a raw interactive terminal. Applies on every start.",
+      "env_variable": "CONSOLE_MODE",
+      "default_value": "panel",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:panel,terminal",
+      "field_type": "text"
     }
   ]
 }
